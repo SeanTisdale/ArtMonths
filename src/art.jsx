@@ -544,4 +544,11 @@ export const art = [
     type: "Painting",
     link: assets["./assets/Sean/lavenderKnight.png"],
   },
+  {
+    id: "78",
+    name: "Gandalf",
+    creator: "Sauron",
+    type: "Painting",
+    link: assets["./assets/kickFlip.jpg"],
+  },
 ];

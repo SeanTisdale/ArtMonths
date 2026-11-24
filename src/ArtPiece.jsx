@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function ArtPiece({
   link,
@@ -11,8 +11,23 @@ export default function ArtPiece({
 }) {
   const [description, setDescription] = useState(null);
   const [flipLeft, setFlipLeft] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    window.matchMedia("(max-width: 768px)").matches,
+  );
 
   const expanded = expandedId === id;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+
+    const handleResize = () => setIsMobile(mediaQuery.matches);
+
+    mediaQuery.addEventListener("change", handleResize);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleResize);
+    };
+  }, [isMobile, setIsMobile]);
 
   const checkPosition = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -27,14 +42,24 @@ export default function ArtPiece({
     );
   };
 
+  // Mobile: description follows expanded state.
+  // Desktop: description follows hover state.
+  const showDescription = isMobile ? expanded : description === id;
+
   return (
     <div
       className="art-container"
       onMouseEnter={(e) => {
-        setDescription(id);
-        checkPosition(e);
+        if (!isMobile) {
+          setDescription(id);
+          checkPosition(e);
+        }
       }}
-      onMouseLeave={() => setDescription(null)}
+      onMouseLeave={() => {
+        if (!isMobile) {
+          setDescription(null);
+        }
+      }}
       onClick={() => onSetExpandedId(id)}
     >
       <li>
@@ -52,7 +77,7 @@ export default function ArtPiece({
 
       <div
         className={`description ${
-          description === id ? "visible" : ""
+          showDescription ? "visible" : ""
         } ${flipLeft ? "flip-left" : ""}`}
       >
         <div className="column">
@@ -69,6 +94,22 @@ export default function ArtPiece({
             onSetExpandedId(null);
           }}
         >
+          {isMobile && (
+            <>
+              <button className="closeButton">X</button>
+              <div
+                className={`description ${
+                  showDescription ? "visible" : ""
+                } ${flipLeft ? "flip-left" : ""}`}
+              >
+                <div className="column">
+                  <h2>{name}</h2>
+                  <p>{creator}</p>
+                </div>
+              </div>
+            </>
+          )}
+
           {type === "Video" ? (
             <video
               src={link}

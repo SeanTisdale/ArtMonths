@@ -13,14 +13,14 @@ export const folderList = [
     theme: "Cold",
     year: "2026",
     artStart: "74",
-    artEnd: "78",
+    artEnd: "77",
   },
   {
     id: "2",
     month: "December",
-    theme: "Coming Soon",
+    theme: "Special Pieces",
     year: "2026",
-    artStart: "74",
-    artEnd: "78",
+    artStart: "78",
+    artEnd: "79",
   },
 ];

@@ -22,6 +22,20 @@
   font-display: swap;
 }
 
+.closeButton {
+  position: absolute;
+  left: 10%;
+  top: 10%;
+  width: 60px;
+  height: 60px;
+  background-color: lightcoral;
+  border-style: none;
+  border-radius: 100%;
+  font-weight: 1000;
+  font-size: 30px;
+  cursor: pointer;
+}
+
 .header {
   display: flex;
   align-items: center;
@@ -326,9 +340,11 @@
   }
 
   .description {
+    position: fixed;
     left: 50%;
-    top: calc(80% + 12px);
+    top: calc(75% + 12px);
     transform: translateX(-50%);
+    z-index: 30;
   }
 
   .sort {
