@@ -546,6 +546,20 @@ export const art = [
   },
   {
     id: "78",
+    name: "Cold Deer",
+    creator: "Hailey",
+    type: "Painting",
+    link: assets["./assets/Hailey/haileycoldDeer.png"],
+  },
+  {
+    id: "79",
+    name: "Cold Shrew",
+    creator: "Hailey",
+    type: "Painting",
+    link: assets["./assets/Hailey/haileycoldShrew.png"],
+  },
+  {
+    id: "80",
     name: "Gandalf",
     creator: "Sauron",
     type: "Painting",
