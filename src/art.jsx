@@ -549,7 +549,7 @@ export const art = [
     name: "Cold Deer",
     creator: "Hailey",
     type: "Painting",
-    link: assets["./assets/Hailey/haileycoldDeer.png"],
+    link: assets["./assets/Hailey/haileyColdDeer.png"],
   },
   {
     id: "79",
