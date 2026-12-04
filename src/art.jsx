@@ -559,10 +559,31 @@ export const art = [
     link: assets["./assets/Hailey/haileycoldShrew.png"],
   },
   {
-    id: "80",
+    id: "1000",
     name: "Gandalf",
     creator: "Sauron",
     type: "Painting",
     link: assets["./assets/kickFlip.jpg"],
+  },
+  {
+    id: "81",
+    name: "Cold Braid",
+    creator: "Holland",
+    type: "Painting",
+    link: assets["./assets/hollandCold.jpg"],
+  },
+  {
+    id: "82",
+    name: "Cold Snowman",
+    creator: "Paul",
+    type: "Painting",
+    link: assets["./assets/Paul/paulCold.png"],
+  },
+  {
+    id: "83",
+    name: "Wizard Strike",
+    creator: "Jack",
+    type: "Painting",
+    link: assets["./assets/jackWizard.jpg"],
   },
 ];
