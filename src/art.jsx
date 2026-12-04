@@ -344,7 +344,7 @@ export const art = [
   {
     id: "49",
     name: "Lady",
-    creator: "Hailey",
+    creator: "Stephen",
     type: "Painting",
     link: assets["./assets/Stephen/stephenInktoberLady.jpg"],
   },

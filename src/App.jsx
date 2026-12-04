@@ -33,7 +33,7 @@ export default function App() {
         {folderList.map((folder) => (
           <Folder
             key={folder.theme}
-            id={folder.id}
+            id={Number(folder.id)}
             openId={openId}
             onOpenId={setOpenId}
             month={folder.month}
@@ -102,7 +102,11 @@ function MonthDisplay({
         </select>
         <ul className="artShowcase">
           {sortedArt
-            .filter((piece) => piece.id >= artStart && piece.id <= artEnd)
+            .filter(
+              (piece) =>
+                Number(piece.id) >= Number(artStart) &&
+                Number(piece.id) <= Number(artEnd),
+            )
             .map((piece) => (
               <ArtPiece
                 link={piece.link}
