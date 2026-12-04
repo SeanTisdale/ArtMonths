@@ -13,7 +13,7 @@ export const folderList = [
     theme: "Cold",
     year: "2026",
     artStart: "74",
-    artEnd: "79",
+    artEnd: "81",
   },
 
   {
@@ -21,7 +21,7 @@ export const folderList = [
     month: "December",
     theme: "Wizard",
     year: "2026",
-    artStart: "81",
+    artStart: "82",
     artEnd: "83",
   },
   {
